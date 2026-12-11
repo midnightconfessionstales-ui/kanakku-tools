@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malayalam Calendar 2026 &amp; 2027 | Kanakku Tools</title><meta name="description" content="Free Malayalam calendar 2026 and 2027 with daily nakshatra, Malayalam date (Kollavarsham) and Onam, Vishu dates. Works on your phone."><link rel="canonical" href="https://midnightconfessionstales-ui.github.io/kanakku-tools/tools/malayalam-calendar.html">
+<meta property="og:title" content="Malayalam Calendar 2026 &amp; 2027 | Kanakku Tools"><meta property="og:description" content="Free Malayalam calendar 2026 and 2027 with daily nakshatra, Malayalam date (Kollavarsham) and Onam, Vishu dates. Works on your phone."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=90ecba13"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">📅</span>
+<h1>Malayalam Calendar 2026 &amp; 2027</h1><p class="ml">മലയാളം കലണ്ടർ 2026, 2027 (നക്ഷത്രം, കൊല്ലവർഷം)</p><p>See every day&#x27;s Malayalam date and star (nakshatra), with Onam, Vishu and other special days marked. Move month by month.</p></section>
+<div class="card calc fade"><div class="row" style="justify-content:space-between;flex-direction:row;align-items:center">
+<button id="prev" type="button" style="margin:0">◀</button>
+<div style="text-align:center"><b id="ttl" style="font-size:1.3rem"></b><div class="ml" id="sub"></div></div>
+<button id="next" type="button" style="margin:0">▶</button></div>
+<div class="row" style="margin-top:12px"><select id="mo" aria-label="Month"></select><select id="yr" aria-label="Year"></select></div>
+<div id="out" class="result" style="padding:10px"></div>
+<div id="fest" class="card" style="margin:14px 0 0;box-shadow:none"></div>
+<style>.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal .c{overflow-wrap:anywhere;min-width:0}.cal .h{font-weight:700;text-align:center;font-size:.8rem;color:var(--muted)}
+.cal .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-height:78px;font-size:.72rem;line-height:1.3}
+.cal .c b{display:block;font-size:1.05rem;-webkit-text-fill-color:initial;background:none;color:var(--ink)}.cal .sun b{color:#e11d48}.cal .today{outline:3px solid var(--a2)}
+.cal .f{background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(236,72,153,.2))}.cal .mlm{color:var(--a1);font-weight:700}
+.cal .wd{display:none}@media(max-width:520px){.cal{grid-template-columns:1fr}.cal .h,.cal .blank{display:none}.cal .c{display:flex;gap:10px;align-items:center;min-height:0;font-size:.95rem;overflow-wrap:normal}.cal .c b{width:1.8em;flex:none}.cal .wd{display:inline;width:2.6em;color:var(--muted);flex:none}.cal .c br{display:none}}</style>
+<script src="../astro.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),A=Astro,MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const now=new Date(Date.now()+330*6e4);let Y=now.getUTCFullYear(),M=now.getUTCMonth();
+for(let i=0;i<12;i++)$("mo").add(new Option(MN[i],i));for(let y=2025;y<=2028;y++)$("yr").add(new Option(y,y));
+function fests(y,m,d,ml,nk){const f=[];if(ml.month===0&&ml.date===1)f.push("Vishu · വിഷു");if(ml.month===4&&ml.date===1)f.push("Chingam 1 · പുതുവർഷം");
+ if(ml.month===4&&nk===21)f.push("Thiruvonam · തിരുവോണം");if(ml.month===4&&nk===12)f.push("Atham · അത്തം");if(ml.month===9&&ml.date===1)f.push("Makara Sankranti");
+ if(ml.month===8&&nk===5)f.push("Thiruvathira · തിരുവാതിര");if(m===11&&d===25)f.push("Christmas");if(m===0&&d===1)f.push("New Year");return f}
+function draw(){$("mo").value=M;$("yr").value=Y;const first=new Date(Date.UTC(Y,M,1)).getUTCDay(),days=new Date(Date.UTC(Y,M+1,0)).getUTCDate();
+ let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="h">${x}</div>`).join("")+"<div class=blank></div>".repeat(first),fl=[],mls=new Set();
+ for(let d=1;d<=days;d++){const sr=A.istDate(Y,M,d,6,15),nk=A.nakIdx(sr),ml=A.mlDate(Y,M,d),f=fests(Y,M,d,ml,nk);mls.add(`${A.RASHI[ml.month][1]} ${ml.ke}`);
+  const dow=(first+d-1)%7,td=Y===now.getUTCFullYear()&&M===now.getUTCMonth()&&d===now.getUTCDate();
+  if(f.length)fl.push(`<li><b style="font-size:1rem">${d} ${MN[M]}</b> · ${f.join(", ")}</li>`);
+  h+=`<div class="c${dow===0?" sun":""}${td?" today":""}${f.length?" f":""}" title="${A.NAK[nk][0]}"><b>${d}</b><span class="wd">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow]}</span><span class="mlm">${ml.date===1?A.RASHI[ml.month][1]+" ":""}${ml.date}</span><br>${A.NAK[nk][1]}${f.length?"<br>🎉 "+f[0].split(" · ")[0]:""}</div>`}
+ $("ttl").textContent=MN[M]+" "+Y;$("sub").textContent="കൊല്ലവർഷം · "+[...mls].join(" / ");$("out").innerHTML=`<div class="cal">${h}</div>`;
+ $("fest").innerHTML=fl.length?`<h3 style="margin-top:0">🎉 Special days · വിശേഷ ദിവസങ്ങൾ</h3><ul>${fl.join("")}</ul>`:`<p class="ml" style="margin:0">Star shown is the one at sunrise (about 6:15 AM) in Kerala.</p>`}
+$("prev").onclick=()=>{M--;if(M<0){M=11;Y--}draw()};$("next").onclick=()=>{M++;if(M>11){M=0;Y++}draw()};
+$("mo").onchange=()=>{M=+$("mo").value;draw()};$("yr").onchange=()=>{Y=+$("yr").value;draw()};
+const q=new URLSearchParams(location.search);if(q.get("y"))Y=+q.get("y");if(q.get("m"))M=+q.get("m")-1;draw();
+})();
+</script>
+<div class="share"><a href="#" class="wa" id="wa">💬 Share on WhatsApp</a></div></div>
+<div class="card how fade"><h2>🔍 How it works</h2><p>The star for each day is the nakshatra at sunrise in Kerala (about 6:15 AM), found from the Moon&#x27;s position with the Lahiri ayanamsa. A Malayalam month starts when the Sun enters a new rashi (sankranti); if that happens after about 1:30 PM, the month starts the next day. Thiruvonam is the day in Chingam with the Thiruvonam star. Times are calculated, so for poojas and muhurtham please confirm with a panchangam.</p><h3>When is Onam this year?</h3><p>Open August or September on the calendar; Thiruvonam day is marked with a 🎉.</p><h3>What is Kollavarsham?</h3><p>The Malayalam era. The new year starts on Chingam 1, in mid August.</p><h3>Which star is shown for a day?</h3><p>The nakshatra running at sunrise in Kerala, as most Malayalam calendars show.</p><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is Onam this year?", "acceptedAnswer": {"@type": "Answer", "text": "Open August or September on the calendar; Thiruvonam day is marked with a 🎉."}}, {"@type": "Question", "name": "What is Kollavarsham?", "acceptedAnswer": {"@type": "Answer", "text": "The Malayalam era. The new year starts on Chingam 1, in mid August."}}, {"@type": "Question", "name": "Which star is shown for a day?", "acceptedAnswer": {"@type": "Answer", "text": "The nakshatra running at sunrise in Kerala, as most Malayalam calendars show."}}]}</script></div>
+<div class="card fade"><h2>✨ More calculators</h2><div class="more"><a href="/kanakku-tools/tools/photo-resize-kb.html">📷 Photo Resizer in KB (PSC, exam forms)</a><a href="/kanakku-tools/tools/manglish-to-malayalam.html">✍️ Manglish to Malayalam Typing</a><a href="/kanakku-tools/tools/nakshatra-finder.html">⭐ Nakshatra Finder (Birth Star)</a><a href="/kanakku-tools/tools/stamp-duty-kerala.html">🏡 Kerala Stamp Duty &amp; Registration Calculator</a><a href="/kanakku-tools/tools/income-tax.html">🧮 Income Tax Calculator FY 2026-27 (New vs Old)</a><a href="/kanakku-tools/tools/emi.html">🏠 EMI Calculator</a><a href="/kanakku-tools/tools/sip.html">📈 SIP Calculator</a><a href="/kanakku-tools/tools/gst.html">🧾 GST Calculator</a></div></div></main>
+<footer>Free calculators in English &amp; Malayalam · Results are estimates, not financial advice.<br><a href="/kanakku-tools/">All tools</a> · <a href="/kanakku-tools/privacy.html">Privacy</a></footer>
+<script src="/kanakku-tools/ui.js?v=90ecba13"></script></body></html>

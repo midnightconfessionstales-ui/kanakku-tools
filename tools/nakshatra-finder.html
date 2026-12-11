@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nakshatra Finder (Birth Star) | Kanakku Tools</title><meta name="description" content="Free nakshatra calculator: find your birth star, pada, rashi and Malayalam date from date and time of birth. Also today&#x27;s nakshatra."><link rel="canonical" href="https://midnightconfessionstales-ui.github.io/kanakku-tools/tools/nakshatra-finder.html">
+<meta property="og:title" content="Nakshatra Finder (Birth Star) | Kanakku Tools"><meta property="og:description" content="Free nakshatra calculator: find your birth star, pada, rashi and Malayalam date from date and time of birth. Also today&#x27;s nakshatra."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=90ecba13"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">⭐</span>
+<h1>Nakshatra Finder (Birth Star)</h1><p class="ml">ജന്മ നക്ഷത്രം കണ്ടുപിടിക്കാം · ഇന്നത്തെ നക്ഷത്രം</p><p>Enter a date and time of birth to find the janma nakshatra, pada and rashi (koor). Today&#x27;s star is shown at the top.</p></section>
+<div class="card calc fade"><div class="result" id="today" style="margin-top:0"></div>
+<label for="d">Date of birth · ജനന തീയതി</label><input id="d" type="date" value="2000-01-01">
+<label for="t">Time of birth (India time) · ജനന സമയം</label><input id="t" type="time" value="06:00">
+<button id="go">⭐ Find my star · നക്ഷത്രം കണ്ടെത്തുക</button>
+<div class="result" id="out" aria-live="polite"></div>
+<div id="wheel" style="margin-top:16px;text-align:center"></div>
+<script src="../astro.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),A=Astro;
+function info(ms){const sp=A.nakSpan(ms),ms2=A.sid(A.moon,ms),ra=Math.floor(ms2/30),pada=Math.floor((ms2%(360/27))/(360/108))+1,ti=A.tithi(ms);
+ return{sp,ra,pada,ti,deg:ms2}}
+function tithiName(ti){const p=ti<15?"Shukla (വെളുത്ത പക്ഷം)":"Krishna (കറുത്ത പക്ഷം)",k=ti%15+1;return k===15?(ti<15?"Pournami · പൗർണ്ണമി":"Amavasi · അമാവാസി"):p+" "+k}
+function wheel(idx){const c=["#7c3aed","#ec4899","#f59e0b"];let g="";for(let i=0;i<27;i++){const a0=(i/27)*2*Math.PI-Math.PI/2,a1=((i+1)/27)*2*Math.PI-Math.PI/2,r=120,
+ p=`M150,150 L${150+r*Math.cos(a0)},${150+r*Math.sin(a0)} A${r},${r} 0 0 1 ${150+r*Math.cos(a1)},${150+r*Math.sin(a1)} Z`;
+ g+=`<path d="${p}" fill="${i===idx?c[1]:c[i%3]}" opacity="${i===idx?1:.25}" stroke="#fff" stroke-width="1.5"/>`}
+ const am=((idx+.5)/27)*2*Math.PI-Math.PI/2;g+=`<circle cx="${150+95*Math.cos(am)}" cy="${150+95*Math.sin(am)}" r="9" fill="#fff" stroke="#ec4899" stroke-width="4"/>`;
+ g+=`<circle cx="150" cy="150" r="55" fill="var(--card)"/><text x="150" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${A.NAK[idx][1]}</text><text x="150" y="168" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${A.NAK[idx][0]}</text>`;
+ $("wheel").innerHTML=`<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Nakshatra wheel">${g}</svg>`}
+function calc(){const[y,m,d]=$("d").value.split("-").map(Number),[h,mi]=$("t").value.split(":").map(Number);if(!y)return;
+ const ms=A.istDate(y,m-1,d,h||0,mi||0),x=info(ms),ml=A.mlDate(y,m-1,d);
+ $("out").innerHTML=`Birth star · ജന്മ നക്ഷത്രം: <b>${A.NAK[x.sp.i][1]} (${A.NAK[x.sp.i][0]})</b><br>Pada · പാദം: ${x.pada}<br>Rashi (Moon sign) · കൂറ്: ${A.RASHI[x.ra][1]} (${A.RASHI[x.ra][0]})<br>Star from ${A.fmt(x.sp.start)} to ${A.fmt(x.sp.end)}<br>Tithi · തിഥി: ${tithiName(x.ti)}<br>Malayalam date · മലയാള തീയതി: ${ml.ke} ${A.RASHI[ml.month][1]} ${ml.date}`;
+ wheel(x.sp.i)}
+const now=Date.now(),tx=info(now),n=new Date(now+330*6e4),tml=A.mlDate(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());
+$("today").innerHTML=`Today's star · ഇന്നത്തെ നക്ഷത്രം: <b>${A.NAK[tx.sp.i][1]}</b> until ${A.time(tx.sp.end)} (${A.day(tx.sp.end)})<br>Today · ഇന്ന്: ${tml.ke} ${A.RASHI[tml.month][1]} ${tml.date} · ${tithiName(tx.ti)}`;
+$("go").onclick=calc;calc();
+})();
+</script>
+<div class="share"><a href="#" class="wa" id="wa">💬 Share on WhatsApp</a></div></div>
+<div class="card how fade"><h2>🔍 How it works</h2><p>The Moon&#x27;s sidereal position (Lahiri ayanamsa) is calculated for the moment of birth in India time. The zodiac is split into 27 nakshatras of 13°20′ each, and each nakshatra into 4 padas. Rashi is the Moon&#x27;s sign. Results are calculated and can differ by a few minutes near a change of star; check with an astrologer for important uses.</p><h3>What if birth time is not known?</h3><p>Use about noon. If the star changes that day, both stars are possible.</p><h3>What is pada?</h3><p>Each nakshatra has four quarters called padas.</p><h3>Is rashi the same as koor?</h3><p>Yes, in Malayalam the Moon sign is called koor.</p><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if birth time is not known?", "acceptedAnswer": {"@type": "Answer", "text": "Use about noon. If the star changes that day, both stars are possible."}}, {"@type": "Question", "name": "What is pada?", "acceptedAnswer": {"@type": "Answer", "text": "Each nakshatra has four quarters called padas."}}, {"@type": "Question", "name": "Is rashi the same as koor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in Malayalam the Moon sign is called koor."}}]}</script></div>
+<div class="card fade"><h2>✨ More calculators</h2><div class="more"><a href="/kanakku-tools/tools/photo-resize-kb.html">📷 Photo Resizer in KB (PSC, exam forms)</a><a href="/kanakku-tools/tools/manglish-to-malayalam.html">✍️ Manglish to Malayalam Typing</a><a href="/kanakku-tools/tools/malayalam-calendar.html">📅 Malayalam Calendar 2026 &amp; 2027</a><a href="/kanakku-tools/tools/stamp-duty-kerala.html">🏡 Kerala Stamp Duty &amp; Registration Calculator</a><a href="/kanakku-tools/tools/income-tax.html">🧮 Income Tax Calculator FY 2026-27 (New vs Old)</a><a href="/kanakku-tools/tools/emi.html">🏠 EMI Calculator</a><a href="/kanakku-tools/tools/sip.html">📈 SIP Calculator</a><a href="/kanakku-tools/tools/gst.html">🧾 GST Calculator</a></div></div></main>
+<footer>Free calculators in English &amp; Malayalam · Results are estimates, not financial advice.<br><a href="/kanakku-tools/">All tools</a> · <a href="/kanakku-tools/privacy.html">Privacy</a></footer>
+<script src="/kanakku-tools/ui.js?v=90ecba13"></script></body></html>

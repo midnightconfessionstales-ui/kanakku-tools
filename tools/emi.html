@@ -3,7 +3,8 @@
 <meta property="og:title" content="EMI Calculator | Kanakku Tools"><meta property="og:description" content="Free EMI calculator for home, car and personal loans. See monthly EMI, total interest and total payment. English &amp; Malayalam."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/kanakku-tools/style.css?v=bf57ef94"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=90ecba13"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
 <main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">🏠</span>
 <h1>EMI Calculator</h1><p class="ml">EMI കാൽക്കുലേറ്റർ (ലോൺ)</p><p>Find your monthly loan EMI, total interest and total payment in one click.</p></section>
 <div class="card calc fade"><label for="p">Loan amount (₹) <span class="ml">· ലോൺ തുക</span></label><input id="p" type="number" inputmode="decimal" value="500000" step="any" data-min="0" data-max="2e+06" data-step="1000"><label for="r">Interest rate (% per year) <span class="ml">· പലിശ നിരക്ക്</span></label><input id="r" type="number" inputmode="decimal" value="9.5" step="any" data-min="0" data-max="40" data-step="0.1"><label for="y">Tenure (years) <span class="ml">· കാലാവധി (വർഷം)</span></label><input id="y" type="number" inputmode="decimal" value="5" step="any" data-min="0" data-max="20" data-step="0.1"><button id="go">⚡ Calculate · കണക്കാക്കുക</button><div class="result" id="out" aria-live="polite"></div><div class="viz" id="viz"></div><div class="share"><a href="#" class="wa" id="wa">💬 Share on WhatsApp</a><button class="cp" id="cp" type="button">📋 Copy result</button></div></div>
@@ -15,4 +16,4 @@ function calc(){const P=v("p"),r=v("r")/1200,n=Math.round(v("y")*12);if(P<=0||n<
 const e=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),tot=e*n;
 out(`Monthly EMI · മാസ EMI: <b>${inr(e)}</b><br>Total interest · ആകെ പലിശ: ${inr(tot-P)}<br>Total payment · ആകെ തുക: ${inr(tot)}`)}
 document.getElementById("go").onclick=calc;calc();
-</script><script src="/kanakku-tools/ui.js?v=bf57ef94"></script></body></html>
+</script><script src="/kanakku-tools/ui.js?v=90ecba13"></script></body></html>

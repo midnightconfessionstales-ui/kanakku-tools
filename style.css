@@ -51,3 +51,4 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px}
 @media (max-width:520px){.row{flex-direction:column;align-items:stretch}.row input[type=number]{max-width:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .c-ml{--c:linear-gradient(135deg,#fb7185,#f97316)}.tile .tag{max-width:60%}
+.promo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(236,72,153,.15))}.promo .pe{font-size:2.2rem}.promo .price{margin-left:auto;font-weight:800;color:var(--a2);white-space:nowrap}
