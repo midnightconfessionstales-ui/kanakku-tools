@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://midnightconfessionstales-ui.github.io/kanakku-tools/sitemap.xml
