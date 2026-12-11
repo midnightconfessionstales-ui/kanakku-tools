@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Resizer in KB (PSC, exam forms) | Kanakku Tools</title><meta name="description" content="Free photo resizer: reduce photo or signature to 20 KB, 30 KB, 50 KB or 100 KB for Kerala PSC and exam forms. Works on your phone."><link rel="canonical" href="https://midnightconfessionstales-ui.github.io/kanakku-tools/tools/photo-resize-kb.html">
+<meta property="og:title" content="Photo Resizer in KB (PSC, exam forms) | Kanakku Tools"><meta property="og:description" content="Free photo resizer: reduce photo or signature to 20 KB, 30 KB, 50 KB or 100 KB for Kerala PSC and exam forms. Works on your phone."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=bf57ef94"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">📷</span>
+<h1>Photo Resizer in KB (PSC, exam forms)</h1><p class="ml">ഫോട്ടോ / ഒപ്പ് KB-യിൽ ചെറുതാക്കാം (PSC, പരീക്ഷ ഫോം)</p><p>Shrink a photo or signature to the exact pixel size and KB limit an application form asks for. Your photo never leaves your phone.</p></section>
+<div class="card calc fade"><label for="file">Choose a photo or signature <span class="ml">· ഫോട്ടോ തിരഞ്ഞെടുക്കുക</span></label>
+<label for="file" id="drop" style="display:grid;place-items:center;min-height:130px;border:3px dashed var(--line);border-radius:18px;cursor:pointer;text-align:center;font-weight:600;padding:16px;transition:border .2s">📷 Tap to choose, or drop an image here<br><span class="ml">JPG / PNG · stays on your phone, never uploaded</span></label>
+<input id="file" type="file" accept="image/*" style="display:none">
+<label for="preset">Size preset <span class="ml">· വലിപ്പം</span></label>
+<select id="preset">
+ <option value="150,200,30">Kerala PSC photo style – 150×200 px, under 30 KB</option>
+ <option value="150,100,20">Signature – 150×100 px, under 20 KB</option>
+ <option value="0,0,20">Any size – under 20 KB</option>
+ <option value="0,0,50" selected>Any size – under 50 KB</option>
+ <option value="0,0,100">Any size – under 100 KB</option>
+ <option value="0,0,200">Any size – under 200 KB</option>
+ <option value="413,531,100">Passport style 3.5×4.5 cm – 413×531 px, under 100 KB</option>
+ <option value="custom">Custom…</option>
+</select>
+<div id="cust" style="display:none"><label for="w">Width (px, 0 = keep ratio) <span class="ml">· വീതി</span></label><input id="w" type="number" value="0">
+<label for="h">Height (px, 0 = keep ratio) <span class="ml">· ഉയരം</span></label><input id="h" type="number" value="0">
+<label for="kb">Maximum size (KB) <span class="ml">· പരമാവധി KB</span></label><input id="kb" type="number" value="50"></div>
+<div class="result" id="out" aria-live="polite">Choose a photo to start · ഫോട്ടോ തിരഞ്ഞെടുക്കൂ</div>
+<div id="pv" style="display:none;margin-top:14px;text-align:center"><img id="img" alt="Resized preview" style="max-width:100%;max-height:320px;border-radius:12px;box-shadow:var(--shadow)">
+<br><a id="dl" class="wa" style="display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:var(--grad);color:#fff;text-decoration:none;font-weight:700" download="photo-resized.jpg">⬇️ Download · ഡൗൺലോഡ്</a></div>
+<p class="ml" style="margin-top:12px">Always check the exact size rules in your exam or application notification.</p>
+<script>
+(function(){
+const $=id=>document.getElementById(id),out=$("out");let src=null;
+const kb=b=>(b/1024).toFixed(1)+" KB";
+function opts(){const p=$("preset").value;$("cust").style.display=p==="custom"?"":"none";
+ if(p==="custom")return[+$("w").value||0,+$("h").value||0,+$("kb").value||50];return p.split(",").map(Number)}
+function blob(c,q){return new Promise(r=>c.toBlob(r,"image/jpeg",q))}
+async function run(){if(!src)return;let[W,H,K]=opts();const max=K*1024;
+ let w=src.width,h=src.height,sx=0,sy=0,sw=w,sh=h;
+ if(W&&H){const r=W/H;if(w/h>r){sw=h*r;sx=(w-sw)/2}else{sh=w/r;sy=(h-sh)/2}w=W;h=H}
+ else if(W){h=Math.round(h*W/w);w=W}else if(H){w=Math.round(w*H/h);h=H}
+ let scale=1,best=null;
+ for(let round=0;round<8;round++){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+  let lo=0.05,hi=0.95,ok=null;for(let k=0;k<7;k++){const q=(lo+hi)/2,b=await blob(c,q);if(b.size<=max){ok={b,q,c};lo=q}else hi=q}
+  if(!ok){const b=await blob(c,0.05);if(b.size<=max)ok={b,q:0.05,c}}
+  if(ok&&(ok.q>=0.45||(W&&H)||round===7)){best=ok;break}if(ok)best=ok;if(W&&H)break;scale*=0.8}
+ if(!best){out.innerHTML="Could not get under "+K+" KB at this pixel size. Try a bigger KB limit.";return}
+ const url=URL.createObjectURL(best.b);$("img").src=url;$("dl").href=url;$("pv").style.display="";
+ out.innerHTML=`New size · പുതിയ വലിപ്പം: <b>${kb(best.b.size)}</b><br>Pixels: ${best.c.width} × ${best.c.height}<br>Original: ${kb(src.bytes)} · ${src.width} × ${src.height}<br>Quality: ${Math.round(best.q*100)}%`}
+function load(f){if(!f||!f.type.startsWith("image/"))return;const i=new Image();i.onload=()=>{src=i;src.bytes=f.size;run()};i.src=URL.createObjectURL(f)}
+$("file").onchange=e=>load(e.target.files[0]);
+const d=$("drop");["dragover","dragenter"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.style.borderColor="var(--a1)"}));
+d.addEventListener("dragleave",()=>d.style.borderColor="");d.addEventListener("drop",e=>{e.preventDefault();d.style.borderColor="";load(e.dataTransfer.files[0])});
+["preset","w","h","kb"].forEach(id=>$(id).addEventListener("input",run));
+})();
+</script>
+<div class="share"><a href="#" class="wa" id="wa">💬 Share on WhatsApp</a></div></div>
+<div class="card how fade"><h2>🔍 How it works</h2><p>The photo is cropped to the chosen shape, resized to the pixel size, and saved as JPG. The tool then tries different quality levels and picks the best one that stays under your KB limit.</p><h3>Is my photo uploaded anywhere?</h3><p>No. The resizing happens inside your browser, so the photo stays on your device.</p><h3>What size does Kerala PSC need?</h3><p>Guides commonly mention 150 × 200 pixels under 30 KB for the photo, but always check the current notification.</p><h3>My photo is still too big. What can I do?</h3><p>Choose a smaller pixel size or a higher KB limit, or crop the photo closer to your face first.</p><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The resizing happens inside your browser, so the photo stays on your device."}}, {"@type": "Question", "name": "What size does Kerala PSC need?", "acceptedAnswer": {"@type": "Answer", "text": "Guides commonly mention 150 × 200 pixels under 30 KB for the photo, but always check the current notification."}}, {"@type": "Question", "name": "My photo is still too big. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a smaller pixel size or a higher KB limit, or crop the photo closer to your face first."}}]}</script></div>
+<div class="card fade"><h2>✨ More calculators</h2><div class="more"><a href="/kanakku-tools/tools/manglish-to-malayalam.html">✍️ Manglish to Malayalam Typing</a><a href="/kanakku-tools/tools/stamp-duty-kerala.html">🏡 Kerala Stamp Duty &amp; Registration Calculator</a><a href="/kanakku-tools/tools/income-tax.html">🧮 Income Tax Calculator FY 2026-27 (New vs Old)</a><a href="/kanakku-tools/tools/emi.html">🏠 EMI Calculator</a><a href="/kanakku-tools/tools/sip.html">📈 SIP Calculator</a><a href="/kanakku-tools/tools/gst.html">🧾 GST Calculator</a><a href="/kanakku-tools/tools/fd.html">🏦 FD Calculator</a><a href="/kanakku-tools/tools/percentage.html">➗ Percentage Calculator</a></div></div></main>
+<footer>Free calculators in English &amp; Malayalam · Results are estimates, not financial advice.<br><a href="/kanakku-tools/">All tools</a> · <a href="/kanakku-tools/privacy.html">Privacy</a></footer>
+<script src="/kanakku-tools/ui.js?v=bf57ef94"></script></body></html>

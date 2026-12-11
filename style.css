@@ -50,3 +50,4 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px}
 .fade{animation:fadeUp .5s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:520px){.row{flex-direction:column;align-items:stretch}.row input[type=number]{max-width:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.c-ml{--c:linear-gradient(135deg,#fb7185,#f97316)}.tile .tag{max-width:60%}
