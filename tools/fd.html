@@ -3,7 +3,7 @@
 <meta property="og:title" content="FD Calculator | Kanakku Tools"><meta property="og:description" content="Free fixed deposit calculator: maturity amount and interest with quarterly, monthly or yearly compounding. English &amp; Malayalam."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/kanakku-tools/style.css"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=bfb50e3d"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
 <main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">🏦</span>
 <h1>FD Calculator</h1><p class="ml">FD കാൽക്കുലേറ്റർ (ഫിക്സഡ് ഡെപ്പോസിറ്റ്)</p><p>See what your fixed deposit will be worth at maturity.</p></section>
 <div class="card calc fade"><label for="p">Deposit amount (₹) <span class="ml">· നിക്ഷേപ തുക</span></label><input id="p" type="number" inputmode="decimal" value="100000" step="any" data-min="0" data-max="400000" data-step="100"><label for="r">Interest rate (% per year) <span class="ml">· പലിശ നിരക്ക്</span></label><input id="r" type="number" inputmode="decimal" value="7" step="any" data-min="0" data-max="30" data-step="0.1"><label for="y">Period (years) <span class="ml">· കാലാവധി (വർഷം)</span></label><input id="y" type="number" inputmode="decimal" value="3" step="any" data-min="0" data-max="20" data-step="0.1"><label for="c">Compounding <span class="ml">· കോമ്പൗണ്ടിംഗ്</span></label><select id="c"><option value="4">Quarterly (most banks)</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Yearly</option></select><button id="go">⚡ Calculate · കണക്കാക്കുക</button>
@@ -17,4 +17,4 @@ function calc(){const P=v("p"),r=v("r")/100,t=v("y"),k=parseInt(document.getElem
 const A=P*Math.pow(1+r/k,k*t);
 out(`Maturity amount · കാലാവധി തുക: <b>${inr(A)}</b><br>Interest earned · പലിശ: ${inr(A-P)}`)}
 document.getElementById("go").onclick=calc;calc();
-</script><script src="/kanakku-tools/ui.js"></script></body></html>
+</script><script src="/kanakku-tools/ui.js?v=bfb50e3d"></script></body></html>

@@ -3,7 +3,7 @@
 <meta property="og:title" content="Cent to Square Feet Converter | Kanakku Tools"><meta property="og:description" content="Free land area conversion calculator for Kerala, India. Convert cent, square feet, acre, are, and square metre. English &amp; Malayalam support."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/kanakku-tools/style.css"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=bfb50e3d"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
 <main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">📐</span>
 <h1>Cent to Square Feet Converter</h1><p class="ml">സെന്റ് - സ്ക്വയർ ഫീറ്റ് കൺവെർട്ടർ (ഭൂമി അളവ്)</p><p>Convert land area units easily with our free calculator. Get instant results in cent, square feet, acre, are, and square metre.</p></section>
 <div class="card calc fade"><label for="a">Area <span class="ml">· അളവ്</span></label><input id="a" type="number" inputmode="decimal" value="5" step="any" data-min="0" data-max="20" data-step="0.1"><label for="u">Unit <span class="ml">· യൂണിറ്റ്</span></label><select id="u"><option value="cent">Cent</option><option value="sqft">Square feet</option><option value="sqm">Square metre</option><option value="acre">Acre</option><option value="are">Are</option><option value="ha">Hectare</option></select><button id="go">⚡ Calculate · കണക്കാക്കുക</button>
@@ -15,4 +15,4 @@
 <script>const v=id=>parseFloat(document.getElementById(id).value)||0,s=id=>document.getElementById(id).value,inr=x=>"₹"+Math.round(x).toLocaleString("en-IN"),inr2=x=>"₹"+x.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}),num=(x,d=2)=>x.toLocaleString("en-IN",{maximumFractionDigits:d}),out=h=>document.getElementById("out").innerHTML=h;
 const S={cent:435.6,sqft:1,sqm:10.7639,acre:43560,are:1076.39,ha:107639};function calc(){const f=v("a")*S[s("u")];out(`Cent · സെന്റ്: <b>${num(f/435.6,3)}</b><br>Square feet: ${num(f)}<br>Square metre: ${num(f/10.7639)}<br>Acre · ഏക്കർ: ${num(f/43560,4)}<br>Are · ആർ: ${num(f/1076.39,3)}<br>Hectare: ${num(f/107639,4)}`)}
 document.getElementById("go").onclick=calc;calc();
-</script><script src="/kanakku-tools/ui.js"></script></body></html>
+</script><script src="/kanakku-tools/ui.js?v=bfb50e3d"></script></body></html>

@@ -3,7 +3,7 @@
 <meta property="og:title" content="Percentage Calculator | Kanakku Tools"><meta property="og:description" content="Free percentage calculator: X% of Y, what percent X is of Y, and percentage change. English &amp; Malayalam."><meta property="og:type" content="website"><meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/kanakku-tools/style.css"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
+<link rel="stylesheet" href="/kanakku-tools/style.css?v=bfb50e3d"></head><body><header><a class="brand" href="/kanakku-tools/">🧮 Kanakku Tools · കണക്ക്</a><button class="theme" id="theme" aria-label="Dark mode">🌙</button></header>
 <main><section class="hero fade"><span class="blob b1"></span><span class="blob b2"></span><span class="emoji">➗</span>
 <h1>Percentage Calculator</h1><p class="ml">ശതമാനം കാൽക്കുലേറ്റർ</p><p>Three common percentage questions in one tool.</p></section>
 <div class="card calc fade"><label for="mode">Question <span class="ml">· ചോദ്യം</span></label><select id="mode"><option value="of">What is X% of Y?</option><option value="is">X is what % of Y?</option><option value="chg">% change from X to Y</option></select><label for="x">X <span class="ml">· ആദ്യ സംഖ്യ</span></label><input id="x" type="number" inputmode="decimal" value="20" step="any" data-min="0" data-max="80" data-step="0.1"><label for="y">Y <span class="ml">· രണ്ടാം സംഖ്യ</span></label><input id="y" type="number" inputmode="decimal" value="250" step="any" data-min="0" data-max="1000" data-step="1"><button id="go">⚡ Calculate · കണക്കാക്കുക</button>
@@ -19,4 +19,4 @@ else if(m==="is")s=y===0?"Second number cannot be 0.":`${f(x)} is <b>${f(x/y*100
 else s=x===0?"First number cannot be 0.":`Change from ${f(x)} to ${f(y)} = <b>${f((y-x)/x*100)}%</b>`;
 out(s)}
 document.getElementById("go").onclick=calc;calc();
-</script><script src="/kanakku-tools/ui.js"></script></body></html>
+</script><script src="/kanakku-tools/ui.js?v=bfb50e3d"></script></body></html>
